@@ -1,0 +1,1 @@
+@extends('layouts.app') @section('title','Editar pedido') @section('content')<form method="POST" action="{{ route('orders.update',$order) }}">@csrf @method('PUT') @include('orders._form')</form>@endsection
