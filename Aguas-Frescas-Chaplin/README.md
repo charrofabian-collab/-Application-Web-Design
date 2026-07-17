@@ -1,50 +1,49 @@
-# Sistema web de pedidos e inventario para Aguas Frescas Chaplin
+# Aguas Frescas Chaplin — Evidencia 2
 
-## Descripción
+Aplicación web desarrollada con Laravel y patrón MVC para administrar usuarios, clientes y pedidos de **Aguas Frescas Chaplin**, negocio familiar de Guadalajara fundado en 1972.
 
-Proyecto académico para analizar y desarrollar una aplicación web que permita administrar los productos, pedidos, ventas e inventario de Aguas Frescas Chaplin.
+## Funcionalidad incluida
 
-## Empresa
+- Consulta pública del pedido mediante número de factura.
+- Visualización del proceso y fecha actual; cuando está entregado muestra la fotografía de evidencia.
+- Inicio y cierre de sesión; panel y módulos protegidos para usuarios registrados.
+- Lista, alta y edición de usuarios, con rol, departamento y estado activo/inactivo.
+- Lista, creación, consulta y edición de pedidos.
+- Cambios de estado: recibido, en preparación, en ruta, entregado y cancelado.
+- Carga de fotografía obligatoria al marcar un pedido en ruta o entregado.
+- Eliminación lógica, listado de pedidos archivados y recuperación.
+- Modelos con relaciones, migraciones con llaves primarias/foráneas y seeders con datos de prueba.
 
-Aguas Frescas Chaplin es un negocio familiar fundado en 1972, dedicado a la venta de aguas frescas naturales y frituras en Guadalajara, Jalisco.
+## Instalación
 
-## Objetivo
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-Digitalizar los procesos que actualmente se realizan de forma manual, facilitando el registro de pedidos, el control de existencias y la consulta de ventas.
+Crear una base de datos MySQL llamada `aguas_frescas_chaplin` y ajustar las variables `DB_*` en `.env`. Después ejecutar:
 
-## Funciones principales
+```bash
+php artisan migrate:fresh --seed
+php artisan storage:link
+php artisan serve
+```
 
-- Mostrar el catálogo de aguas frescas y frituras.
-- Registrar pedidos de clientes.
-- Agregar productos al carrito.
-- Confirmar pedidos mediante WhatsApp.
-- Consultar el estado de los pedidos.
-- Administrar productos y precios.
-- Controlar el inventario.
-- Registrar ventas.
-- Mostrar alertas de existencias.
-- Generar reportes básicos.
-- Administrar usuarios y roles.
+Abrir `http://127.0.0.1:8000`.
 
-## Estados del pedido
+## Acceso de prueba
 
-1. Recibido.
-2. En preparación.
-3. Listo para entregar.
-4. Entregado.
-5. Cancelado.
+- Administrador: `admin@chaplin.test`
+- Contraseña: `Chaplin2026!`
 
-## Tecnologías propuestas
+También se crean usuarios de Ventas, Preparación y Reparto con la misma contraseña, clientes de ejemplo y tres pedidos (`F-1001`, `F-1002`, `F-1003`) para probar el seguimiento público.
 
-- Laravel
-- PHP
-- MySQL
-- HTML
-- CSS
-- JavaScript
-- Bootstrap
-- Git y GitHub
+## Estructura MVC
 
-## Autor
-
-Giovanni Covarrubias Penilla
+- `app/Models`: modelos y relaciones Eloquent.
+- `app/Http/Controllers`: autenticación, dashboard, usuarios, pedidos y seguimiento público.
+- `database/migrations`: tablas, llaves primarias y foráneas.
+- `database/seeders`: datos de prueba.
+- `resources/views`: vistas Blade y plantillas.
+- `routes/web.php`: rutas públicas y protegidas.
